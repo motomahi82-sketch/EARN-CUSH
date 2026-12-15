@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EARN CUSH VIP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#fff9fc;
+ --pink:#ff3d91;
+ --pink2:#ff72ad;
+ --yellow:#ffd52f;
+ --white:#fff;
+ --ink:#342331;
+ --muted:#8c7887;
+ --card:#fff;
+ --line:#ffe0ed;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;
+ padding-bottom:85px;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:14px 16px;
+ background:white;border-bottom:2px solid var(--line);
+}
+.logo{font:900 25px Outfit;color:var(--pink)}
+.logo span{color:#d5a900}
+.vip-tag{
+ background:var(--yellow);color:#493400;
+ padding:7px 12px;border-radius:30px;
+ font-weight:800;font-size:13px;
+}
+main{max-width:620px;margin:auto;padding:13px}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:white;border:1px solid var(--line);
+ border-radius:19px;padding:16px;margin-bottom:14px;
+ box-shadow:0 5px 17px #e83d8710;
+}
+h3{margin:0 0 13px;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+.banner{
+ background:linear-gradient(120deg,#ff3d91,#ff77ad 60%,#ffd52f);
+ color:white;border-radius:20px;padding:20px 13px;
+ text-align:center;position:relative;overflow:hidden;
+ box-shadow:0 7px 20px #ff3d9140;
+}
+.banner:after{
+ content:"👑";position:absolute;right:12px;top:8px;
+ font-size:38px;opacity:.35;
+}
+.banner h2{font:900 26px Outfit;margin:0 0 7px}
+.banner p{margin:7px 0;font-size:16px;font-weight:700}
+.banner .reward{
+ display:inline-block;background:var(--yellow);color:#493400;
+ padding:7px 18px;border-radius:30px;font-weight:800;
+}
+.vip-box{
+ background:linear-gradient(120deg,#342331,#6e234b);
+ color:white;border:2px solid var(--yellow);
+ border-radius:18px;padding:16px;
+}
+.vip-box h3{color:var(--yellow)}
+.vip-box p{font-size:14px}
+button{
+ border:0;border-radius:12px;padding:11px 15px;
+ background:var(--pink);color:white;
+ font:700 15px 'Noto Sans Bengali';cursor:pointer;
+}
+button:active{transform:scale(.98)}
+.goldbtn{background:var(--yellow);color:#493400}
+.full{width:100%}
+.balance{font:900 32px Outfit;color:var(--pink);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.stat{
+ background:#fff7fa;border:1px solid var(--line);
+ border-radius:14px;padding:13px;
+}
+.stat strong{display:block;color:var(--pink);font:800 20px Outfit}
+.task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.task{
+ text-align:center;padding:15px 8px;
+ background:white;border:1px solid var(--line);
+ border-radius:16px;box-shadow:0 4px 12px #ff3d9110;
+}
+.task img{width:42px;height:42px;object-fit:contain}
+.task b{display:block;margin:6px 0 2px;font-family:Outfit}
+.task small{color:var(--muted)}
+.task button{margin-top:9px;width:100%;padding:8px;font-size:13px}
+input,select{
+ width:100%;padding:13px;margin:7px 0 14px;
+ border:1px solid #f4bfd5;border-radius:11px;
+ background:#fffafd;color:#342331;font:16px 'Noto Sans Bengali';
+ outline:none;
+}
+label{font-weight:700}
+.notice{
+ background:#fff5c9;border-left:4px solid var(--yellow);
+ border-radius:9px;padding:11px;font-size:14px;margin:12px 0;
+}
+.item{
+ display:flex;justify-content:space-between;gap:8px;
+ border-bottom:1px solid var(--line);padding:12px 0;
+}
+.status{font-size:12px;color:#bd7600}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ display:flex;justify-content:space-around;
+ background:white;border-top:2px solid var(--line);
+ padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+}
+.navbtn{
+ flex:1;background:transparent;color:#887583;
+ padding:5px 1px;font-size:11px;
+}
+.navbtn.active{color:var(--pink);font-weight:800}
+.navicon{display:block;font-size:21px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">EARN <span>CUSH</span></div>
+ <div class="vip-tag">👑 VIP MEMBER</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+ <div class="banner">
+  <h2>Well Come To<br>EARN CUSH</h2>
+  <p>বন্ধু শেয়ার করুন এবং আয় করুন</p>
+  <div class="reward">🎁 ৳৭৭ রিওয়ার্ড</div>
+  <p>আরও কাজ করুন, জিতুন রিওয়ার্ড ⭐</p>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <h3>💰 My Wallet</h3>
+  <div class="muted">আপনার বর্তমান ব্যালেন্স</div>
+  <div class="balance" id="homeBalance">৳ 0.00</div>
+  <div class="grid">
+   <button onclick="showPage('withdraw')">💸 Withdraw</button>
+   <button class="goldbtn" onclick="showPage('history')">📜 History</button>
+  </div>
+ </div>
+
+ <div class="vip-box">
+  <h3>👑 EARN CUSH VIP CLUB</h3>
+  <p>VIP সদস্যদের জন্য বিশেষ রিওয়ার্ড, বোনাস ও নতুন চ্যালেঞ্জ।</p>
+  <button class="goldbtn" onclick="showPage('vip')">Explore VIP ⭐</button>
+ </div>
+
+ <div class="card">
+  <h3>🔥 All Task Platforms</h3>
+  <p class="muted">আপনার পছন্দের প্ল্যাটফর্ম বেছে নিন</p>
+  <div class="task-grid" id="tasks"></div>
+ </div>
+
+ <div class="card">
+  <h3>🎁 Special Features</h3>
+  <div class="grid">
+   <div class="stat">🎁<br>Daily Bonus</div>
+   <div class="stat">🎡<br>Lucky Spin</div>
+   <div class="stat">👥<br>Referral</div>
+   <div class="stat">🏆<br>Leaderboard</div>
+   <div class="stat">🎯<br>Daily Mission</div>
+   <div class="stat">🎫<br>Gift Code</div>
+  </div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="card">
+  <h3>👤 My Profile</h3>
+  <div style="text-align:center;font-size:55px">👑</div>
+  <h3 style="text-align:center">EARN CUSH Member</h3>
+  <hr>
+  <div class="muted">বর্তমান ব্যালেন্স</div>
+  <div class="balance" id="profileBalance">৳ 0.00</div>
+  <div class="grid">
+   <div class="stat">মোট আয়<strong id="totalEarn">৳ 0</strong></div>
+   <div class="stat">মোট Withdraw<strong id="totalWithdraw">৳ 0</strong></div>
+  </div>
+  <br>
+  <button class="full" onclick="showPage('withdraw')">💸 টাকা তুলুন</button>
+ </div>
+</section>
+
+<!-- VIP -->
+<section id="vip" class="page">
+ <div class="vip-box">
+  <h3>👑 EARN CUSH VIP</h3>
+  <p>আপনার কাজের মাধ্যমে রিওয়ার্ড অর্জন করুন এবং বিশেষ ইভেন্টে অংশ নিন।</p>
+  <p>⭐ VIP Rewards</p>
+  <p>🎁 Special Bonus</p>
+  <p>🏆 Weekly Challenges</p>
+  <p>💎 Premium Support</p>
+ </div>
+ <div class="card">
+  <h3>✨ VIP Information</h3>
+  <p class="muted">VIP সুবিধা ও রিওয়ার্ড চালু করতে Admin Backend প্রয়োজন।</p>
+ </div>
+</section>
+
+<!-- WITHDRAW -->
+<section id="withdraw" class="page">
+ <div class="card">
+  <h3>💸 Withdraw Request</h3>
+  <div class="muted">আপনার বর্তমান ব্যালেন্স</div>
+  <div class="balance" id="withdrawBalance">৳ 0.00</div>
+  <div class="notice">⚠️ সর্বনিম্ন Withdraw ৳৮০০।</div>
+  <form id="withdrawForm">
+   <label>টাকার পরিমাণ</label>
+   <input id="amount" type="number" min="800" placeholder="কমপক্ষে ৮০০ টাকা" required>
+   <label>পেমেন্ট পদ্ধতি</label>
+   <select id="method" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>bKash</option>
+    <option>Nagad</option>
+    <option>Rocket</option>
+    <option>Upay</option>
+   </select>
+   <label>মোবাইল নম্বর</label>
+   <input id="phone" type="tel" placeholder="01XXXXXXXXX" required>
+   <button class="full">আবেদন জমা দিন</button>
+  </form>
+  <p class="muted">এটি আপাতত ডেমো আবেদন। বাস্তব পেমেন্টের জন্য Backend লাগবে।</p>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <div class="card">
+  <h3>📜 Transaction History</h3>
+  <div id="historyList" class="empty">এখনো কোনো লেনদেন নেই।</div>
+ </div>
+</section>
+
+<!-- INFO -->
+<section id="info" class="page">
+ <div class="card">
+  <h3>ℹ️ App Information</h3>
+  <h2 style="color:var(--pink)">EARN CUSH</h2>
+  <p>💎 Premium Rewards Platform</p>
+  <p>📱 Version: 1.0.0</p>
+  <p>💰 Minimum Withdraw: ৳৮০০</p>
+  <p>💳 bKash / Nagad / Rocket / Upay</p>
+ </div>
+ <div class="card">
+  <h3>📞 Support Center</h3>
+  <button class="full" onclick="window.open('https://t.me/dihan_24_7','_blank')">✈️ Telegram Support</button>
+ </div>
+</section>
+
+</main>
+
+<nav class="bottom">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navicon">🏠</span>Home</button>
+ <button class="navbtn" data-page="profile" onclick="showPage('profile')"><span class="navicon">👤</span>Profile</button>
+ <button class="navbtn" data-page="vip" onclick="showPage('vip')"><span class="navicon">👑</span>VIP</button>
+ <button class="navbtn" data-page="withdraw" onclick="showPage('withdraw')"><span class="navicon">💸</span>Withdraw</button>
+ <button class="navbtn" data-page="history" onclick="showPage('history')"><span class="navicon">📜</span>History</button>
+ <button class="navbtn" data-page="info" onclick="showPage('info')"><span class="navicon">ℹ️</span>Info</button>
+</nav>
+
+<script>
+const MIN_WITHDRAW=800;
+const KEY="earn_cush_yellow_pink_v2";
+
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}
+catch(e){data={}}
+
+data.balance=Number(data.balance||0);
+data.totalEarn=Number(data.totalEarn||0);
+data.totalWithdraw=Number(data.totalWithdraw||0);
+data.history=Array.isArray(data.history)?data.history:[];
+
+const platforms=[
+ ["Telegram","https://cdn.simpleicons.org/telegram/26A5E4"],
+ ["YouTube","https://cdn.simpleicons.org/youtube/FF0033"],
+ ["Facebook","https://cdn.simpleicons.org/facebook/1877F2"],
+ ["TikTok","https://cdn.simpleicons.org/tiktok/111111"],
+ ["Instagram","https://cdn.simpleicons.org/instagram/E4405F"],
+ ["WhatsApp","https://cdn.simpleicons.org/whatsapp/25D366"],
+ ["Discord","https://cdn.simpleicons.org/discord/5865F2"],
+ ["Pinterest","https://cdn.simpleicons.org/pinterest/BD081C"],
+ ["Snapchat","https://cdn.simpleicons.org/snapchat/FFFC00"],
+ ["X","https://cdn.simpleicons.org/x/111111"]
+];
+
+document.getElementById("tasks").innerHTML=platforms.map(p=>`
+ <div class="task">
+  <img src="${p[1]}" alt="${p[0]} logo">
+  <b>${p[0]}</b>
+  <small>Task Platform</small>
+  <button onclick="taskNotice('${p[0]}')">View Task</button>
+ </div>
+`).join("");
+
+function taskNotice(name){
+ alert(name+" Task এখনো চালু হয়নি। Admin থেকে Task যুক্ত করতে Backend প্রয়োজন।");
+}
+
+function money(n){
+ return "৳ "+Number(n).toLocaleString("en-BD",{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ const btn=document.querySelector('[data-page="'+id+'"]');
+ if(btn)btn.classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function render(){
+ document.getElementById("homeBalance").textContent=money(data.balance);
+ document.getElementById("profileBalance").textContent=money(data.balance);
+ document.getElementById("withdrawBalance").textContent=money(data.balance);
+ document.getElementById("totalEarn").textContent=money(data.totalEarn);
+ document.getElementById("totalWithdraw").textContent=money(data.totalWithdraw);
+
+ const box=document.getElementById("historyList");
+ if(!data.history.length){
+  box.textContent="এখনো কোনো লেনদেন নেই।";
+  box.className="empty";
+  return;
+ }
+ box.className="";
+ box.replaceChildren();
+ [...data.history].reverse().forEach(h=>{
+  const row=document.createElement("div");
+  row.className="item";
+  const left=document.createElement("div");
+  const title=document.createElement("b");
+  title.textContent=h.title;
+  const detail=document.createElement("div");
+  detail.className="muted";
+  detail.textContent=h.date+" "+(h.method||"");
+  left.append(title,detail);
+  const right=document.createElement("div");
+  right.style.textAlign="right";
+  const amount=document.createElement("b");
+  amount.textContent=money(h.amount);
+  const status=document.createElement("div");
+  status.className="status";
+  status.textContent=h.status;
+  right.append(amount,status);
+  row.append(left,right);
+  box.append(row);
+ });
+}
+
+document.getElementById("withdrawForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const amount=Number(document.getElementById("amount").value);
+ const method=document.getElementById("method").value;
+ const phone=document.getElementById("phone").value.trim();
+
+ if(amount<MIN_WITHDRAW){alert("সর্বনিম্ন Withdraw ৳৮০০।");return}
+ if(amount>data.balance){alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");return}
+ if(!/^01[3-9]\d{8}$/.test(phone)){alert("সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।");return}
+ if(!method){alert("পেমেন্ট পদ্ধতি নির্বাচন করুন।");return}
+
+ data.balance-=amount;
+ data.history.push({
+  title:"Withdraw Request",
+  amount,method,phone,
+  status:"Pending",
+  date:new Date().toLocaleString("bn-BD")
+ });
+ save();
+ render();
+ e.target.reset();
+ alert("ডেমো Withdraw Request জমা হয়েছে।");
+ showPage("history");
+});
+
+render();
+</script>
+</body>
+</html>
