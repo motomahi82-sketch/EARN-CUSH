@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARN CUSH - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',sans-serif;background:#fffaf0;color:#292929}
+header{background:linear-gradient(120deg,#ffcf32,#ff73a8);padding:22px 16px;color:#fff}
+header h2{font-family:Outfit,sans-serif;font-size:24px}
+header p{font-size:13px;margin-top:4px}
+.container{max-width:1000px;margin:auto;padding:16px}
+.notice{background:#fff0f5;padding:12px;border-radius:12px;color:#a32a5d;font-size:13px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border-radius:15px;padding:16px;box-shadow:0 3px 15px #0000000c;border:1px solid #f5e6e9}
+.card small{color:#777}
+.card h2{font-family:Outfit;font-size:25px;color:#e94f91;margin-top:6px}
+.section{margin-top:22px}
+.section h3{margin-bottom:12px;font-size:19px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #eadde2;border-radius:10px;font:inherit;margin:6px 0 12px;background:white}
+button{border:0;padding:10px 13px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer;margin:3px}
+.primary{background:#ed5796;color:white}
+.yellow{background:#ffcf32;color:#493600}
+.green{background:#16a36b;color:white}
+.red{background:#e94b55;color:white}
+.gray{background:#eee;color:#333}
+.item{background:white;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #f0e5e9}
+.item p{font-size:14px;margin:4px 0}
+.tag{display:inline-block;background:#fff0c2;padding:3px 9px;border-radius:20px;font-size:12px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.nav button{background:#fff;border:1px solid #f0dce4}
+.nav button.active{background:#ed5796;color:white}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>💎 EARN CUSH</h2>
+ <p>Administrator Dashboard</p>
+</header>
+
+<div class="container">
+ <div class="notice">⚠️ Demo Panel: এখানে পরিবর্তন করলে শুধু এই ব্রাউজারে সংরক্ষিত হবে। আসল সাইটের নিরাপদ Admin Login ও Database এখনো যুক্ত হয়নি।</div>
+
+ <div class="nav">
+  <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+  <button onclick="showPage('withdraw',this)">💸 Withdraw</button>
+  <button onclick="showPage('tasks',this)">📋 Tasks</button>
+  <button onclick="showPage('users',this)">👤 Users</button>
+  <button onclick="showPage('settings',this)">⚙️ Settings</button>
+ </div>
+
+ <div id="dashboard" class="page active">
+  <h3>📊 Dashboard Overview</h3>
+  <div class="grid">
+   <div class="card"><small>Total Users</small><h2 id="usersCount">0</h2></div>
+   <div class="card"><small>Withdraw Requests</small><h2 id="withdrawCount">0</h2></div>
+   <div class="card"><small>Active Tasks</small><h2 id="taskCount">0</h2></div>
+   <div class="card"><small>Total Withdraw Amount</small><h2 id="totalAmount">৳0</h2></div>
+  </div>
+  <div class="section">
+   <h3>📌 Quick Information</h3>
+   <div class="item">Minimum Withdraw: <b>৳800</b></div>
+   <div class="item">Support Telegram: <b>@dihan_24_7</b></div>
+   <div class="item">Platform: <b>EARN CUSH</b></div>
+  </div>
+ </div>
+
+ <div id="withdraw" class="page">
+  <h3>💸 Withdraw Requests</h3>
+  <div id="withdrawList"></div>
+ </div>
+
+ <div id="tasks" class="page">
+  <h3>📋 Add New Task</h3>
+  <div class="card">
+   <label>Task Name</label>
+   <input id="taskName" placeholder="যেমন: Telegram Join">
+   <label>Platform</label>
+   <select id="taskPlatform">
+    <option>Telegram</option><option>YouTube</option>
+    <option>Facebook</option><option>TikTok</option>
+    <option>Instagram</option><option>WhatsApp</option>
+    <option>Discord</option><option>Pinterest</option>
+    <option>Snapchat</option><option>X</option>
+   </select>
+   <label>Reward Amount (৳)</label>
+   <input id="taskReward" type="number" min="0" placeholder="10">
+   <label>Task Link</label>
+   <input id="taskLink" type="url" placeholder="https://">
+   <button class="primary" onclick="addTask()">➕ Add Task</button>
+  </div>
+  <div class="section">
+   <h3>All Tasks</h3>
+   <div id="taskList"></div>
+  </div>
+ </div>
+
+ <div id="users" class="page">
+  <h3>👤 User Balance Management</h3>
+  <div class="card">
+   <label>User ID / Phone</label>
+   <input id="userId" placeholder="User ID অথবা Phone">
+   <label>Amount (৳)</label>
+   <input id="userAmount" type="number" placeholder="100">
+   <button class="green" onclick="changeBalance('add')">➕ Add Balance</button>
+   <button class="red" onclick="changeBalance('remove')">➖ Remove Balance</button>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:10px">এটি শুধু Demo রেকর্ড। বাস্তব User Balance নয়।</p>
+  <div id="userList" class="section"></div>
+ </div>
+
+ <div id="settings" class="page">
+  <h3>⚙️ Website Settings</h3>
+  <div class="card">
+   <label>Website Notice</label>
+   <textarea id="noticeText" rows="3" placeholder="আপনার নোটিশ লিখুন"></textarea>
+   <label>Referral Reward (৳)</label>
+   <input id="refReward" type="number" value="77">
+   <button class="primary" onclick="saveSettings()">💾 Save Settings</button>
+  </div>
+  <div class="section item">
+   <b>App Information</b>
+   <p>EARN CUSH Rewards Platform</p>
+   <p>Support: @dihan_24_7</p>
+   <p>Minimum Withdraw: ৳800</p>
+  </div>
+ </div>
+</div>
+
+<footer>© 2026 EARN CUSH | Admin Demo Panel</footer>
+
+<script>
+const KEY='earn_cush_admin_demo_v1';
+let data;
+try {
+ data=JSON.parse(localStorage.getItem(KEY)) || {
+  tasks:[],withdrawals:[],users:[],notice:'',refReward:77
+ };
+} catch(e) {
+ data={tasks:[],withdrawals:[],users:[],notice:'',refReward:77};
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+function addTask(){
+ const name=document.getElementById('taskName').value.trim();
+ const platform=document.getElementById('taskPlatform').value;
+ const reward=Number(document.getElementById('taskReward').value);
+ const link=document.getElementById('taskLink').value.trim();
+
+ if(!name || !Number.isFinite(reward) || reward<=0){
+  alert('Task Name এবং সঠিক Reward Amount দিন');
+  return;
+ }
+ if(link && !/^https?:\/\//i.test(link)){
+  alert('সঠিক https:// লিংক দিন');
+  return;
+ }
+ data.tasks.push({id:Date.now(),name,platform,reward,link});
+ document.getElementById('taskName').value='';
+ document.getElementById('taskReward').value='';
+ document.getElementById('taskLink').value='';
+ save();
+ alert('Demo Task যোগ হয়েছে');
+}
+
+function deleteTask(id){
+ if(confirm('এই Task মুছে ফেলবেন?')){
+  data.tasks=data.tasks.filter(t=>t.id!==id);
+  save();
+ }
+}
+
+function updateWithdraw(id,status){
+ const w=data.withdrawals.find(x=>x.id===id);
+ if(!w)return;
+ w.status=status;
+ save();
+}
+
+function changeBalance(type){
+ const id=document.getElementById('userId').value.trim();
+ const amount=Number(document.getElementById('userAmount').value);
+ if(!id || !Number.isFinite(amount) || amount<=0){
+  alert('User ID এবং সঠিক Amount দিন');
+  return;
+ }
+ let user=data.users.find(u=>u.id===id);
+ if(!user){
+  if(type==='remove'){
+   alert('এই Demo User পাওয়া যায়নি');
+   return;
+  }
+  user={id,balance:0};
+  data.users.push(user);
+ }
+ if(type==='remove' && user.balance<amount){
+  alert('পর্যাপ্ত Demo Balance নেই');
+  return;
+ }
+ user.balance += type==='add' ? amount : -amount;
+ document.getElementById('userAmount').value='';
+ save();
+ alert('Demo Balance পরিবর্তন হয়েছে');
+}
+
+function saveSettings(){
+ data.notice=document.getElementById('noticeText').value;
+ data.refReward=Number(document.getElementById('refReward').value)||77;
+ save();
+ alert('Demo Settings সংরক্ষিত হয়েছে');
+}
+
+function render(){
+ document.getElementById('usersCount').textContent=data.users.length;
+ document.getElementById('withdrawCount').textContent=data.withdrawals.length;
+ document.getElementById('taskCount').textContent=data.tasks.length;
+ const total=data.withdrawals.filter(w=>w.status==='Paid').reduce((s,w)=>s+Number(w.amount||0),0);
+ document.getElementById('totalAmount').textContent='৳'+total;
+
+ document.getElementById('taskList').innerHTML=data.tasks.length?data.tasks.map(t=>`
+  <div class="item">
+   <b>${escapeHTML(t.name)}</b> <span class="tag">${escapeHTML(t.platform)}</span>
+   <p>Reward: ৳${t.reward}</p>
+   ${t.link?`<p><a href="${escapeHTML(t.link)}" target="_blank" rel="noopener">Task Link</a></p>`:''}
+   <button class="red" onclick="deleteTask(${t.id})">Delete</button>
+  </div>`).join(''):'<p>এখনো কোনো Demo Task নেই।</p>';
+
+ document.getElementById('withdrawList').innerHTML=data.withdrawals.length?data.withdrawals.map(w=>`
+  <div class="item">
+   <b>${escapeHTML(w.name||'Demo User')}</b>
+   <p>Amount: ৳${Number(w.amount)||0}</p>
+   <p>Method: ${escapeHTML(w.method||'—')}</p>
+   <p>Number: ${escapeHTML(w.phone||'—')}</p>
+   <p>Status: <span class="tag">${escapeHTML(w.status||'Pending')}</span></p>
+   <button class="green" onclick="updateWithdraw(${w.id},'Approved')">Approve</button>
+   <button class="yellow" onclick="updateWithdraw(${w.id},'Paid')">Paid</button>
+   <button class="red" onclick="updateWithdraw(${w.id},'Rejected')">Reject</button>
+  </div>`).join(''):'<p>কোনো Demo Withdraw Request নেই।</p>';
+
+ document.getElementById('userList').innerHTML=data.users.map(u=>`
+  <div class="item">User: ${escapeHTML(u.id)} — Balance: ৳${u.balance}</div>
+ `).join('');
+
+ document.getElementById('noticeText').value=data.notice||'';
+ document.getElementById('refReward').value=data.refReward||77;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+render();
+</script>
+</body>
+</html>
